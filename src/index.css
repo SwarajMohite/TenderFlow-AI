@@ -1,0 +1,279 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+  TENDER/BID AUTOMATION DESIGN SYSTEM
+  Professional, Calm, Trustworthy
+  Indigo/Slate palette for sophistication
+*/
+
+@layer base {
+  :root {
+    /* === CORE COLORS === */
+    --background: 210 40% 98%; /* Soft blue-tinted white */
+    --foreground: 222 47% 15%; /* Deep slate blue */
+    
+    /* === SURFACE COLORS === */
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 15%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 15%;
+    
+    /* === PRIMARY (Calm Indigo - Trust, Professionalism) === */
+    --primary: 226 70% 55%; /* Calm, professional indigo */
+    --primary-foreground: 0 0% 100%;
+    
+    /* === SECONDARY (Soft Slate) === */
+    --secondary: 215 25% 35%; /* Muted slate */
+    --secondary-foreground: 0 0% 100%;
+    
+    /* === MUTED COLORS === */
+    --muted: 215 20% 80%;
+    --muted-foreground: 215 25% 45%;
+    
+    /* === ACCENT (Soft Teal - Fresh, Modern) === */
+    --accent: 180 40% 96%;
+    --accent-foreground: 180 40% 40%;
+    
+    /* === STATUS COLORS === */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* === UI ELEMENTS === */
+    --border: 215 20% 85%;
+    --input: 215 20% 90%;
+    --ring: 226 70% 55%;
+    
+    /* === BORDER RADIUS === */
+    --radius: 0.75rem;
+    
+    /* === SIDEBAR === */
+    --sidebar-background: 210 40% 97%;
+    --sidebar-foreground: 222 47% 15%;
+    --sidebar-primary: 226 70% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 25% 35%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 215 20% 85%;
+    --sidebar-ring: 226 70% 55%;
+    
+    /* === CHART COLORS === */
+    --chart-1: 226 70% 55%; /* Primary indigo */
+    --chart-2: 180 40% 50%; /* Teal */
+    --chart-3: 215 25% 45%; /* Slate */
+    --chart-4: 272 60% 60%; /* Soft purple */
+    --chart-5: 25 95% 60%; /* Warm accent */
+    
+    /* === FONTS === */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Playfair Display', 'Times New Roman', Georgia, serif;
+    --font-mono: 'Fira Code', 'Courier New', monospace;
+    
+    /* === SHADOWS (Very subtle for calm look) === */
+    --shadow-2xs: 0 1px 2px hsl(222 47% 15% / 0.03);
+    --shadow-xs: 0 1px 3px hsl(222 47% 15% / 0.04);
+    --shadow-sm: 0 1px 3px hsl(222 47% 15% / 0.06);
+    --shadow: 0 2px 4px hsl(222 47% 15% / 0.06);
+    --shadow-md: 0 3px 6px hsl(222 47% 15% / 0.08);
+    --shadow-lg: 0 4px 8px hsl(222 47% 15% / 0.08);
+    --shadow-xl: 0 6px 12px hsl(222 47% 15% / 0.1);
+    --shadow-2xl: 0 8px 16px hsl(222 47% 15% / 0.1);
+    
+    /* === TYPOGRAPHY === */
+    --tracking-tight: -0.025em;
+    --tracking-normal: 0em;
+    --tracking-wide: 0.025em;
+    
+    /* === SPACING === */
+    --spacing: 0.25rem;
+  }
+
+  /* === DARK MODE === */
+  .dark {
+    --background: 222 47% 8%; /* Very dark slate */
+    --foreground: 210 40% 98%;
+    
+    --card: 222 47% 12%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 222 47% 12%;
+    --popover-foreground: 210 40% 98%;
+    
+    --primary: 226 70% 65%; /* Lighter indigo for dark mode */
+    --primary-foreground: 222 47% 8%;
+    
+    --secondary: 215 20% 75%;
+    --secondary-foreground: 222 47% 8%;
+    
+    --muted: 222 47% 20%;
+    --muted-foreground: 215 20% 75%;
+    
+    --accent: 180 30% 20%;
+    --accent-foreground: 180 40% 90%;
+    
+    --destructive: 0 84% 65%;
+    --destructive-foreground: 222 47% 8%;
+    
+    --border: 222 47% 25%;
+    --input: 222 47% 20%;
+    --ring: 226 70% 65%;
+    
+    --sidebar-background: 222 47% 10%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 226 70% 65%;
+    --sidebar-primary-foreground: 222 47% 8%;
+    --sidebar-accent: 215 20% 75%;
+    --sidebar-accent-foreground: 222 47% 8%;
+    --sidebar-border: 222 47% 25%;
+    --sidebar-ring: 226 70% 65%;
+    
+    --chart-1: 226 70% 65%;
+    --chart-2: 180 40% 60%;
+    --chart-3: 215 20% 75%;
+    --chart-4: 272 60% 70%;
+    --chart-5: 25 95% 70%;
+    
+    --shadow-2xs: 0 1px 2px hsl(0 0% 0% / 0.2);
+    --shadow-xs: 0 1px 3px hsl(0 0% 0% / 0.25);
+    --shadow-sm: 0 1px 3px hsl(0 0% 0% / 0.3);
+    --shadow: 0 2px 4px hsl(0 0% 0% / 0.3);
+    --shadow-md: 0 3px 6px hsl(0 0% 0% / 0.35);
+    --shadow-lg: 0 4px 8px hsl(0 0% 0% / 0.35);
+    --shadow-xl: 0 6px 12px hsl(0 0% 0% / 0.4);
+    --shadow-2xl: 0 8px 16px hsl(0 0% 0% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* === CALM TYPOGRAPHY SYSTEM === */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-semibold tracking-tight;
+    color: hsl(var(--foreground));
+  }
+  
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-5xl;
+    font-weight: 700;
+  }
+  
+  h2 {
+    @apply text-3xl md:text-4xl lg:text-4xl;
+  }
+  
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+  
+  h4 {
+    @apply text-xl md:text-2xl;
+  }
+  
+  h5 {
+    @apply text-lg md:text-xl;
+  }
+  
+  h6 {
+    @apply text-base md:text-lg;
+  }
+  
+  p {
+    @apply leading-relaxed;
+    color: hsl(var(--foreground) / 0.85);
+  }
+  
+  /* === CALM SCROLLBAR === */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-muted/10;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/30;
+  }
+  
+  /* === SELECTION === */
+  ::selection {
+    @apply bg-primary/15 text-foreground;
+  }
+  
+  /* === FOCUS STATES === */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-1 ring-offset-background;
+  }
+  
+  /* === SMOOTH CALM TRANSITIONS === */
+  * {
+    @apply transition-colors duration-150;
+  }
+  
+  /* === CALM GRADIENTS === */
+  .gradient-bg {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--background)) 0%,
+      hsl(210 40% 96%) 100%
+    );
+  }
+  
+  .gradient-card {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--card)) 0%,
+      hsl(210 40% 99%) 100%
+    );
+  }
+}
+
+/* === CUSTOM UTILITIES === */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .glass-effect {
+    background: hsl(var(--background) / 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid hsl(var(--border) / 0.2);
+  }
+  
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary)),
+      hsl(var(--chart-2))
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .subtle-shadow {
+    box-shadow: 
+      0 2px 8px -2px hsl(var(--foreground) / 0.05),
+      0 1px 4px -1px hsl(var(--foreground) / 0.03);
+  }
+}
