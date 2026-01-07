@@ -12,6 +12,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
+import { TenderChatbot } from '@/components/bidder/TenderChatbot';
 import { 
   Calendar, 
   FileText, 
@@ -132,13 +133,21 @@ export default function TenderDetails() {
       />
 
       <div className="flex-1 overflow-y-auto p-6">
-        {/* Back Button */}
-        <Button variant="ghost" className="mb-4" asChild>
-          <Link to="/tenders">
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Tenders
-          </Link>
-        </Button>
+        {/* Navigation Actions */}
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-4">
+          <Button variant="ghost" asChild>
+            <Link to="/tenders">
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to Tenders
+            </Link>
+          </Button>
+          <Button
+            className="w-full sm:w-auto"
+            onClick={() => navigate(`/tenders/${tender.id}/analysis`)}
+          >
+            Analyze Tender (AI Assisted)
+          </Button>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Main Content */}
@@ -345,6 +354,8 @@ export default function TenderDetails() {
                 )}
               </CardContent>
             </Card>
+
+            <TenderChatbot tenderId={tender.id} tenderTitle={tender.title} />
           </div>
         </div>
       </div>

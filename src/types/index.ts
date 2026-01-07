@@ -46,6 +46,16 @@ export interface SavedBid {
   createdAt: string;
 }
 
+export interface UploadedTenderDocument {
+  id: string;
+  userId: string;
+  tenderName: string;
+  description: string;
+  fileName: string;
+  fileSize: number;
+  uploadedAt: string;
+}
+
 export interface AuthState {
   isAuthenticated: boolean;
   user: User | null;
@@ -57,12 +67,13 @@ export interface DataState {
   tenders: Tender[];
   bids: Bid[];
   savedBids: SavedBid[];
+  uploadedDocuments: UploadedTenderDocument[];
   
   // Tender operations
-  createTender: (tender: Omit<Tender, 'id' | 'createdAt'>) => Tender;
-  updateTender: (id: string, updates: Partial<Tender>) => void;
-  publishTender: (id: string) => void;
-  closeTender: (id: string) => void;
+  createTender: (tender: Omit<Tender, 'id' | 'createdAt'>) => Promise<Tender>;
+  updateTender: (id: string, updates: Partial<Tender>) => Promise<void>;
+  publishTender: (id: string) => Promise<void>;
+  closeTender: (id: string) => Promise<void>;
   
   // Bid operations
   createBid: (bid: Omit<Bid, 'id' | 'createdAt' | 'updatedAt'>) => Bid;
@@ -74,6 +85,10 @@ export interface DataState {
   // Saved bid operations
   saveBidTemplate: (savedBid: Omit<SavedBid, 'id' | 'createdAt'>) => SavedBid;
   deleteSavedBid: (id: string) => void;
+  uploadTenderDocument: (
+    document: Omit<UploadedTenderDocument, 'id' | 'uploadedAt'>
+  ) => UploadedTenderDocument;
+  deleteUploadedDocument: (id: string) => void;
   
   // Getters
   getTenderById: (id: string) => Tender | undefined;
@@ -82,4 +97,5 @@ export interface DataState {
   getBidsByUser: (userId: string) => Bid[];
   getActiveTenders: () => Tender[];
   getUserSavedBids: (userId: string) => SavedBid[];
+  getUploadedDocumentsByUser: (userId: string) => UploadedTenderDocument[];
 }

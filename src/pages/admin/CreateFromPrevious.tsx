@@ -80,42 +80,60 @@ export default function CreateFromPrevious() {
   const isValid = title.trim() && description.trim() && requirements.trim() && deadline;
 
   const handleSaveDraft = async () => {
-    if (!user || !isValid) return;
+    if (!user || !isValid || isGenerating) return;
 
-    createTender({
-      title,
-      description,
-      requirements,
-      deadline,
-      status: 'draft',
-      createdBy: user.id,
-    });
+    try {
+      await createTender({
+        title,
+        description,
+        requirements,
+        deadline,
+        status: 'draft',
+        createdBy: user.id,
+      });
 
-    toast({
-      title: 'Draft Saved',
-      description: 'New tender saved as draft.',
-    });
-    navigate('/admin/tenders');
+      toast({
+        title: 'Draft Saved',
+        description: 'New tender saved as draft.',
+      });
+      navigate('/admin/tenders');
+    } catch (error) {
+      console.error(error);
+      toast({
+        title: 'Failed to save draft',
+        description: error instanceof Error ? error.message : 'Please try again.',
+        variant: 'destructive',
+      });
+    }
   };
 
   const handlePublish = async () => {
-    if (!user || !isValid) return;
+    if (!user || !isValid || isGenerating) return;
 
-    const tender = createTender({
-      title,
-      description,
-      requirements,
-      deadline,
-      status: 'draft',
-      createdBy: user.id,
-    });
+    try {
+      const tender = await createTender({
+        title,
+        description,
+        requirements,
+        deadline,
+        status: 'draft',
+        createdBy: user.id,
+      });
 
-    publishTender(tender.id);
-    toast({
-      title: 'Tender Published!',
-      description: 'The new tender is now live.',
-    });
-    navigate('/admin/tenders');
+      await publishTender(tender.id);
+      toast({
+        title: 'Tender Published!',
+        description: 'The new tender is now live.',
+      });
+      navigate('/admin/tenders');
+    } catch (error) {
+      console.error(error);
+      toast({
+        title: 'Failed to publish tender',
+        description: error instanceof Error ? error.message : 'Please try again.',
+        variant: 'destructive',
+      });
+    }
   };
 
   return (

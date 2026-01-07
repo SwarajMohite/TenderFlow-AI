@@ -9,9 +9,18 @@ import { FileText, ClipboardList, TrendingUp, Clock, ArrowRight } from 'lucide-r
 
 export default function UserDashboard() {
   const { user } = useAuth();
-  const { getActiveTenders, getBidsByUser } = useData();
+  const { tenders, getBidsByUser } = useData();
 
-  const activeTenders = getActiveTenders();
+  const activeTenders = tenders.filter((tender) => tender.status === 'active');
+  const previousTenders = tenders.filter((tender) => tender.status !== 'active');
+  const upcomingActive = [...activeTenders].sort((a, b) => {
+    const aTime = a.deadline ? new Date(a.deadline).getTime() : Number.POSITIVE_INFINITY;
+    const bTime = b.deadline ? new Date(b.deadline).getTime() : Number.POSITIVE_INFINITY;
+    return aTime - bTime;
+  });
+  const recentPrevious = [...previousTenders].sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  );
   const userBids = user ? getBidsByUser(user.id) : [];
   const submittedBids = userBids.filter((b) => b.status === 'submitted');
   const draftBids = userBids.filter((b) => b.status === 'draft');
@@ -75,7 +84,7 @@ export default function UserDashboard() {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
           {/* Active Tenders */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
@@ -91,7 +100,7 @@ export default function UserDashboard() {
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
-                {activeTenders.slice(0, 3).map((tender) => (
+                {upcomingActive.slice(0, 3).map((tender) => (
                   <Link
                     key={tender.id}
                     to={`/tenders/${tender.id}`}
@@ -109,6 +118,44 @@ export default function UserDashboard() {
                 {activeTenders.length === 0 && (
                   <p className="text-sm text-muted-foreground text-center py-4">
                     No active tenders at the moment
+                  </p>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Previous Tenders */}
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between">
+              <div>
+                <CardTitle>Previous Tenders</CardTitle>
+                <CardDescription>Closed, approved, or draft tenders</CardDescription>
+              </div>
+              <Button variant="outline" size="sm" asChild>
+                <Link to="/tenders">
+                  Browse <ArrowRight className="w-4 h-4 ml-1" />
+                </Link>
+              </Button>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                {recentPrevious.slice(0, 3).map((tender) => (
+                  <div
+                    key={tender.id}
+                    className="flex items-center justify-between p-3 rounded-lg border border-border"
+                  >
+                    <div className="flex-1 min-w-0">
+                      <p className="font-medium text-foreground truncate">{tender.title}</p>
+                      <p className="text-sm text-muted-foreground">
+                        Updated: {new Date(tender.createdAt).toLocaleDateString()}
+                      </p>
+                    </div>
+                    <StatusBadge status={tender.status} />
+                  </div>
+                ))}
+                {previousTenders.length === 0 && (
+                  <p className="text-sm text-muted-foreground text-center py-4">
+                    No previous tenders found yet.
                   </p>
                 )}
               </div>
