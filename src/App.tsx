@@ -20,6 +20,9 @@ import SavedBids from "./pages/user/SavedBids";
 import PrepareBid from "./pages/user/PrepareBid";
 import CompareBids from "./pages/user/CompareBids";
 import MyBids from "./pages/user/MyBids";
+import TenderAnalysis from "./pages/bidder/TenderAnalysis";
+import ProposalDraft from "./pages/bidder/ProposalDraft";
+import UploadTenderUser from "./pages/user/UploadTender";
 
 // Admin Pages
 import AdminDashboard from "./pages/admin/Dashboard";
@@ -55,10 +58,13 @@ const App = () => (
                 <Route path="/dashboard" element={<UserDashboard />} />
                 <Route path="/tenders" element={<ViewTenders />} />
                 <Route path="/tenders/:id" element={<TenderDetails />} />
+                <Route path="/tenders/:id/analysis" element={<TenderAnalysis />} />
+                <Route path="/tenders/:id/proposal-draft" element={<ProposalDraft />} />
                 <Route path="/saved-bids" element={<SavedBids />} />
                 <Route path="/prepare-bid" element={<PrepareBid />} />
                 <Route path="/compare-bids" element={<CompareBids />} />
                 <Route path="/my-bids" element={<MyBids />} />
+                <Route path="/upload-tender" element={<UploadTenderUser />} />
               </Route>
 
               {/* Admin Routes */}

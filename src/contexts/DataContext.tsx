@@ -1,50 +1,13 @@
-import React, { createContext, useContext, useState, useCallback } from 'react';
-import { DataState, Tender, Bid, SavedBid } from '@/types';
-
-// Initial demo data
-const initialTenders: Tender[] = [
-  {
-    id: 'tender-001',
-    title: 'Highway Construction Project - Phase II',
-    description: 'Construction of 50km highway connecting District A to District B including bridges, drainage systems, and toll plazas.',
-    requirements: '- Minimum 10 years experience in highway construction\n- ISO 9001:2015 certification required\n- Financial capacity of $50M+\n- Previous government project experience',
-    deadline: '2026-02-15',
-    status: 'active',
-    createdBy: 'admin-001',
-    createdAt: '2025-12-20',
-  },
-  {
-    id: 'tender-002',
-    title: 'Smart City Infrastructure Development',
-    description: 'Implementation of IoT-based smart city solutions including traffic management, waste management, and public safety systems.',
-    requirements: '- Experience in smart city projects\n- Partnership with technology providers\n- 24/7 support capability\n- Cybersecurity certifications',
-    deadline: '2026-03-01',
-    status: 'active',
-    createdBy: 'admin-001',
-    createdAt: '2025-12-25',
-  },
-  {
-    id: 'tender-003',
-    title: 'Public Hospital Equipment Supply',
-    description: 'Supply and installation of medical equipment for 5 public hospitals including imaging systems, surgical equipment, and laboratory instruments.',
-    requirements: '- FDA/CE approved equipment only\n- 3-year warranty mandatory\n- Training and maintenance support\n- Local service center required',
-    deadline: '2026-01-30',
-    status: 'active',
-    createdBy: 'admin-001',
-    createdAt: '2025-12-28',
-  },
-  {
-    id: 'tender-004',
-    title: 'Water Treatment Plant Upgrade',
-    description: 'Modernization of existing water treatment facility to increase capacity from 100 MLD to 200 MLD.',
-    requirements: '- Experience in water treatment projects\n- Environmental clearances\n- Quality testing capabilities',
-    deadline: '2025-12-15',
-    status: 'closed',
-    createdBy: 'admin-001',
-    createdAt: '2025-11-01',
-    approvedBidId: 'bid-legacy-001',
-  },
-];
+import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
+import { DataState, Tender, Bid, SavedBid, UploadedTenderDocument, TenderStatus } from '@/types';
+import {
+  createTender as apiCreateTender,
+  extractTenderSections as apiExtractTenderSections,
+  fetchTenders as apiFetchTenders,
+  updateTenderMeta as apiUpdateTenderMeta,
+  TenderMetaResponse,
+  TenderSummaryResponse,
+} from '@/services/tenderService';
 
 const initialBids: Bid[] = [
   {
@@ -84,35 +47,103 @@ function generateId(prefix: string) {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
 }
 
+function mapSummaryToTender(summary: TenderSummaryResponse): Tender {
+  return {
+    id: summary.tenderId,
+    title: summary.title,
+    description: summary.description,
+    requirements: summary.requirements ?? '',
+    deadline: summary.deadline ?? '',
+    status: (summary.status as TenderStatus) || 'draft',
+    createdBy: summary.createdBy ?? 'system',
+    createdAt: summary.createdAt,
+    approvedBidId: undefined,
+  };
+}
+
+function mapMetaToTender(response: TenderMetaResponse): Tender {
+  return {
+    id: response.tenderId,
+    title: response.meta.title,
+    description: response.meta.description,
+    requirements: response.meta.requirements ?? '',
+    deadline: response.meta.deadline ?? '',
+    status: (response.meta.status as TenderStatus) || 'draft',
+    createdBy: response.meta.createdBy ?? 'system',
+    createdAt: response.meta.createdAt,
+    approvedBidId: undefined,
+  };
+}
+
 export function DataProvider({ children }: { children: React.ReactNode }) {
-  const [tenders, setTenders] = useState<Tender[]>(initialTenders);
+  const [tenders, setTenders] = useState<Tender[]>([]);
   const [bids, setBids] = useState<Bid[]>(initialBids);
   const [savedBids, setSavedBids] = useState<SavedBid[]>(initialSavedBids);
+  const [uploadedDocuments, setUploadedDocuments] = useState<UploadedTenderDocument[]>([]);
 
-  // Tender operations
-  const createTender = useCallback((tender: Omit<Tender, 'id' | 'createdAt'>) => {
-    const newTender: Tender = {
-      ...tender,
-      id: generateId('tender'),
-      createdAt: new Date().toISOString().split('T')[0],
-    };
-    setTenders((prev) => [...prev, newTender]);
-    return newTender;
+  const syncTendersFromApi = useCallback(async () => {
+    try {
+      const summaries = await apiFetchTenders();
+      setTenders(summaries.map(mapSummaryToTender));
+    } catch (error) {
+      console.error('Failed to load tenders', error);
+    }
   }, []);
 
-  const updateTender = useCallback((id: string, updates: Partial<Tender>) => {
+  useEffect(() => {
+    syncTendersFromApi();
+  }, [syncTendersFromApi]);
+
+  // Tender operations
+  const createTender = useCallback(
+    async (tender: Omit<Tender, 'id' | 'createdAt'>) => {
+      const tenderId = generateId('tender');
+      const payload = {
+        tenderId,
+        title: tender.title,
+        description: tender.description,
+        requirements: tender.requirements,
+        deadline: tender.deadline,
+        status: tender.status,
+        createdBy: tender.createdBy,
+        fullText: [tender.description, '', tender.requirements].join('\n').trim(),
+      };
+
+      const response = await apiCreateTender(payload);
+      try {
+        await apiExtractTenderSections(tenderId);
+      } catch (error) {
+        console.error('Section extraction failed', error);
+      }
+      const normalized = mapMetaToTender(response);
+      setTenders((prev) => [...prev, normalized]);
+      return normalized;
+    },
+    []
+  );
+
+  const updateTender = useCallback(async (id: string, updates: Partial<Tender>) => {
+    await apiUpdateTenderMeta(id, {
+      title: updates.title,
+      description: updates.description,
+      requirements: updates.requirements,
+      deadline: updates.deadline,
+      status: updates.status,
+    });
     setTenders((prev) =>
       prev.map((t) => (t.id === id ? { ...t, ...updates } : t))
     );
   }, []);
 
-  const publishTender = useCallback((id: string) => {
+  const publishTender = useCallback(async (id: string) => {
+    await apiUpdateTenderMeta(id, { status: 'active' });
     setTenders((prev) =>
       prev.map((t) => (t.id === id ? { ...t, status: 'active' } : t))
     );
   }, []);
 
-  const closeTender = useCallback((id: string) => {
+  const closeTender = useCallback(async (id: string) => {
+    await apiUpdateTenderMeta(id, { status: 'closed' });
     setTenders((prev) =>
       prev.map((t) => (t.id === id ? { ...t, status: 'closed' } : t))
     );
@@ -198,6 +229,24 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     setSavedBids((prev) => prev.filter((b) => b.id !== id));
   }, []);
 
+  // Document uploads
+  const uploadTenderDocument = useCallback(
+    (document: Omit<UploadedTenderDocument, 'id' | 'uploadedAt'>) => {
+      const newDocument: UploadedTenderDocument = {
+        ...document,
+        id: generateId('upload'),
+        uploadedAt: new Date().toISOString(),
+      };
+      setUploadedDocuments((prev) => [newDocument, ...prev]);
+      return newDocument;
+    },
+    []
+  );
+
+  const deleteUploadedDocument = useCallback((id: string) => {
+    setUploadedDocuments((prev) => prev.filter((doc) => doc.id !== id));
+  }, []);
+
   // Getters
   const getTenderById = useCallback(
     (id: string) => tenders.find((t) => t.id === id),
@@ -229,12 +278,18 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     [savedBids]
   );
 
+  const getUploadedDocumentsByUser = useCallback(
+    (userId: string) => uploadedDocuments.filter((doc) => doc.userId === userId),
+    [uploadedDocuments]
+  );
+
   return (
     <DataContext.Provider
       value={{
         tenders,
         bids,
         savedBids,
+        uploadedDocuments,
         createTender,
         updateTender,
         publishTender,
@@ -246,12 +301,15 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         rejectBid,
         saveBidTemplate,
         deleteSavedBid,
+        uploadTenderDocument,
+        deleteUploadedDocument,
         getTenderById,
         getBidById,
         getBidsByTender,
         getBidsByUser,
         getActiveTenders,
         getUserSavedBids,
+        getUploadedDocumentsByUser,
       }}
     >
       {children}

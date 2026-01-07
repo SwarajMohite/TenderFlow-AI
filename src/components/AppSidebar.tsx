@@ -34,6 +34,7 @@ const userNavItems: NavItem[] = [
   { label: 'Prepare Bid', href: '/prepare-bid', icon: Wand2 },
   { label: 'Compare Bids', href: '/compare-bids', icon: GitCompare },
   { label: 'Your Bids', href: '/my-bids', icon: ClipboardList },
+  { label: 'Upload Tender', href: '/upload-tender', icon: Upload },
 ];
 
 const adminNavItems: NavItem[] = [

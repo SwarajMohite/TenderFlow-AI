@@ -38,25 +38,34 @@ export default function ViewTenders() {
     });
   };
 
-  const handleAction = () => {
+  const handleAction = async () => {
     if (!selectedTenderId || !actionType) return;
 
-    if (actionType === 'publish') {
-      publishTender(selectedTenderId);
+    try {
+      if (actionType === 'publish') {
+        await publishTender(selectedTenderId);
+        toast({
+          title: 'Tender Published',
+          description: 'The tender is now live and accepting bids.',
+        });
+      } else {
+        await closeTender(selectedTenderId);
+        toast({
+          title: 'Tender Closed',
+          description: 'The tender has been closed for submissions.',
+        });
+      }
+    } catch (error) {
+      console.error(error);
       toast({
-        title: 'Tender Published',
-        description: 'The tender is now live and accepting bids.',
+        title: 'Action failed',
+        description: error instanceof Error ? error.message : 'Please try again.',
+        variant: 'destructive',
       });
-    } else {
-      closeTender(selectedTenderId);
-      toast({
-        title: 'Tender Closed',
-        description: 'The tender has been closed for submissions.',
-      });
+    } finally {
+      setSelectedTenderId(null);
+      setActionType(null);
     }
-
-    setSelectedTenderId(null);
-    setActionType(null);
   };
 
   const TenderCard = ({ tender }: { tender: typeof tenders[0] }) => {

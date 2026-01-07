@@ -1,0 +1,365 @@
+{
+  "tenders": [
+    {
+      "tenderId": "tender-1767777808887-hh8suf",
+      "meta": {
+        "title": "City-Wide Smart Waste Management System",
+        "description": "📝 Tender Description\n\nThis tender is issued for the design, implementation, operation, and maintenance of an integrated smart waste management system across designated urban areas. The objective is to optimize waste collection, improve cleanliness, ensure regulatory compliance, and enable data-driven decision-making through real-time monitoring and analytics.\n\n1️⃣ Introduction & Background\n\nThe city authority intends to modernize its waste management operations by adopting technology-enabled solutions. This project aims to enhance operational efficiency, reduce environmental impact, and provide transparency in waste collection and disposal processes.\n\n2️⃣ Scope of Work\n\nThe selected bidder shall be responsible for end-to-end implementation of a smart waste management system, including deployment of smart bins with sensors, vehicle tracking for waste collection, centralized monitoring dashboards, and reporting tools. The scope includes system configuration, testing, training, and ongoing operational support during the contract period.\n\n3️⃣ Technical Requirements\n\nThe system shall support real-time fill-level monitoring of waste bins, route optimization for collection vehicles, and centralized data aggregation. The platform must ensure data security, role-based access, scalability, and interoperability with existing municipal systems.\n\n4️⃣ Eligibility Criteria\n\nThe bidder must be a legally registered entity with at least three years of experience in implementing technology-based infrastructure or municipal service projects. The bidder must have completed at least one similar project involving IoT-based monitoring or urban services. All statutory registrations must be valid at the time of bid submission.\n\n5️⃣ Submission Timeline\n\nTender release date: 05-10-2026\n\nLast date for submission of clarification questions: 20-10-2026\n\nFinal bid submission deadline: 31-10-2026 at 17:00 hrs\n\nNo submissions shall be accepted after the specified deadline.\n\n6️⃣ Payment Terms\n\nPayments shall be released in stages based on completion of defined milestones. Initial payment shall be made after successful deployment and system acceptance, followed by periodic payments upon completion of operational milestones, subject to approval by the competent authority.\n\n7️⃣ Penalties and Conditions\n\nDelays in meeting project timelines or failure to maintain performance standards may result in penalties as specified in the agreement. Continued non-compliance may lead to contract termination as per the conditions outlined in this tender document.\n\n8️⃣ Evaluation Criteria\n\nBids shall be evaluated based on technical compliance, prior experience, and financial considerations. Only bids meeting the eligibility and technical requirements shall be considered for further evaluation.\n\n9️⃣ General Conditions\n\nThe issuing authority reserves the right to accept or reject any or all bids without assigning any reason. All disputes arising from this tender shall be subject to the jurisdiction specified in the tender document.",
+        "requirements": "7️⃣ Penalties and Conditions\n\nDelays in meeting project timelines or failure to maintain performance standards may result in penalties as specified in the agreement. Continued non-compliance may lead to contract termination as per the conditions outlined in this tender document.\n\n8️⃣ Evaluation Criteria\n\nBids shall be evaluated based on technical compliance, prior experience, and financial considerations. Only bids meeting the eligibility and technical requirements shall be considered for further evaluation.\n\n9️⃣ General Conditions\n\nThe issuing authority reserves the right to accept or reject any or all bids without assigning any reason. All disputes arising from this tender shall be subject to the jurisdiction specified in the tender document.",
+        "deadline": "2026-02-07",
+        "status": "active",
+        "createdAt": "2026-01-07T09:23:29.128Z",
+        "createdBy": "admin-001"
+      },
+      "fullText": "BIDDER-SIDE: TENDER DISCOVERY & ANALYSIS\n(FUNCTIONAL BEHAVIOR ONLY)\n\n   PAGE 1: TENDER LISTING — FUNCTIONAL BEHAVIOR\n    ENTRY CONDITIONS\nWhen bidder enters the system:\n• System must:\no Identify bidder identity\no Fetch only published & active tenders\no Exclude:\n▪ Draft tenders\n▪ Closed tenders\n▪ Past-deadline tenders\n\n    DATA LOADING RULES\nFor each tender, system must provide:\n• Tender ID\n• Tender name\n• Authority name\n• Category\n• Submission deadline\n• Current status (Open / Closing Soon)\nNo proposal data is loaded here.\n\n    FILTERING & SEARCH BEHAVIOR\nSystem must allow bidder to:\n• Filter tenders by:\no Category\no Deadline window\no Authority\n\n• Search by keyword\nFiltering must:\n• Be client-side (for prototype)\n• Not affect other bidders\n• Not modify tender data\n\n    SYSTEM CALCULATIONS\nSystem must compute:\n• Days remaining until deadline\n• “Closing Soon” flag (e.g., <7 days)\nThis is informational only.\n\n    NAVIGATION RULES\nFrom this page:\n• Bidder can:\no View tender details\n• Bidder cannot:\no Start proposal\no Analyze tender\no See compliance info\nPurpose is discovery only.\n\n    SYSTEM GUARANTEES\n• All bidders see same tender metadata\n• No bidder-specific bias\n• No AI processing triggered here\n\n   PAGE 2: TENDER DETAIL PAGE — FUNCTIONAL BEHAVIOR\n    ENTRY CONDITIONS\nBidder reaches this page only by:\n\n• Selecting a tender from the listing\nSystem must revalidate:\n• Tender is still active\n• Deadline not crossed\n\n    DATA PRESENTATION LOGIC\nSystem must present:\n• Full tender document\n• All sections in original order\n• Clause numbering intact\n• Evaluation criteria summary (high-level)\nThis is read-only.\n\n    ACCESS CONTROL\nOn this page:\n• Bidder must NOT be able to:\no Edit content\no Trigger AI analysis\no Start proposal directly without intent\nThis preserves fairness.\n\n    DECISION SUPPORT (MINIMAL)\nSystem must expose:\n• Tender deadline\n• Evaluation weightages\nSystem must NOT:\n• Give hints on how to score higher\n• Recommend strategies\n\n    NAVIGATION RULES\n\nFrom this page:\n• Bidder may:\no Go back to listing\no Proceed to Tender Analysis\nBidder may NOT:\n• Submit proposal\n• Edit tender\n• Run proposal checks\n\n   PAGE 3: TENDER ANALYSIS — FUNCTIONAL BEHAVIOR\nThis is where AI assistance begins, but carefully.\n\n    ENTRY CONDITIONS\nBidder can enter analysis page only if:\n• Tender is active\n• Bidder explicitly chooses to analyze\nThis prevents accidental AI usage.\n\n    DOCUMENT PROCESSING (AUTOMATED)\nSystem must:\n• Parse tender document\n• Identify:\no Technical requirements\no Eligibility criteria\no Financial conditions\no Legal clauses\no Deadlines & penalties\nThis processing is read-only and non-destructive.\n\n    SUMMARIZATION LOGIC\n\nSystem must generate:\n• Condensed summary of tender\n• Highlight:\no Key eligibility conditions\no Critical deadlines\no Major obligations\nThis summary must:\n• Not replace original document\n• Not omit legal disclaimers\n\n    CLAUSE CLASSIFICATION\nSystem must:\n• Group clauses into logical categories\n• Assign importance level:\no High / Medium / Low\nThis is assistive, not evaluative.\n\n    COMPLIANCE SELF-ASSESSMENT\nSystem must allow bidder to:\n• Review compliance requirements\n• Mark internally:\no Can comply\no Needs clarification\no Cannot comply\nThese markings:\n• Are private to bidder\n• Are not submitted anywhere\n• Do not affect tender data\n\n    RISK IDENTIFICATION\nSystem must flag:\n\n• Unusual penalties\n• Tight timelines\n• Ambiguous wording\n• High-risk eligibility clauses\nSystem must:\n• Explain why something is risky\n• Never auto-reject or block bidder\n\n    READINESS DECISION\nSystem must help bidder decide:\n• Whether to proceed\n• What sections need extra attention\nBut system must NOT:\n• Predict chances of winning\n• Compare against other bidders\n• Provide bid pricing advice here\n\n    TRANSITION TO PROPOSAL\nOnly after analysis:\n• Bidder may initiate proposal creation\nSystem must:\n• Carry forward:\no Clause mapping\no Risk flags\no Compliance checklist\nThis ensures continuity.\n\n         GLOBAL RULES ACROSS ALL THREE PAGES\n• Tender content is immutable for bidders\n• AI never alters tender text\n• All bidders see identical tender data\n\n• Analysis does not submit anything automatically\n\n      ONE-LINE JUDGE DEFENSE (FOR THESE PAGES)\n“The bidder flow separates discovery, reading, and analysis, ensuring fairness while using AI\nonly to improve understanding—not decision-making.”",
+      "sections": {
+        "When bidder enters the system": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• System must: o Identify bidder identity o Fetch only published & active tenders",
+              "tokenEstimate": 44
+            }
+          ],
+          "condensed": "• System must: o Identify bidder identity o Fetch only published & active tenders",
+          "totalTokens": 44
+        },
+        "o Exclude": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "▪ Draft tenders ▪ Closed tenders ▪ Past-deadline tenders",
+              "tokenEstimate": 29
+            }
+          ],
+          "condensed": "▪ Draft tenders ▪ Closed tenders ▪ Past-deadline tenders",
+          "totalTokens": 29
+        },
+        "For each tender, system must provide": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Tender ID • Tender name • Authority name • Category • Submission deadline • Current status (Open / Closing Soon) No proposal data is loaded here.",
+              "tokenEstimate": 81
+            }
+          ],
+          "condensed": "• Tender ID • Tender name • Authority name • Category • Submission deadline • Current status (Open / Closing Soon) No proposal data is loaded here.",
+          "totalTokens": 81
+        },
+        "System must allow bidder to": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Filter tenders by: o Category o Deadline window o Authority • Search by keyword",
+              "tokenEstimate": 44
+            }
+          ],
+          "condensed": "• Filter tenders by: o Category o Deadline window o Authority • Search by keyword",
+          "totalTokens": 44
+        },
+        "Filtering must": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Be client-side (for prototype) • Not affect other bidders • Not modify tender data",
+              "tokenEstimate": 46
+            }
+          ],
+          "condensed": "• Be client-side (for prototype) • Not affect other bidders • Not modify tender data",
+          "totalTokens": 46
+        },
+        "System must compute": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Days remaining until deadline • “Closing Soon” flag (e.g., <7 days) This is informational only.",
+              "tokenEstimate": 53
+            }
+          ],
+          "condensed": "• Days remaining until deadline • “Closing Soon” flag (e.g., <7 days) This is informational only.",
+          "totalTokens": 53
+        },
+        "From this page": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Bidder can: o View tender details • Bidder cannot: o Start proposal o Analyze tender o See compliance info Purpose is discovery only.",
+              "tokenEstimate": 73
+            }
+          ],
+          "condensed": "• Bidder can: o View tender details • Bidder cannot: o Start proposal o Analyze tender o See compliance info Purpose is discovery only.",
+          "totalTokens": 73
+        },
+        "SYSTEM GUARANTEES": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• All bidders see same tender metadata • No bidder-specific bias • No AI processing triggered here PAGE 2: TENDER DETAIL PAGE — FUNCTIONAL BEHAVIOR",
+              "tokenEstimate": 82
+            }
+          ],
+          "condensed": "• All bidders see same tender metadata • No bidder-specific bias • No AI processing triggered here PAGE 2: TENDER DETAIL PAGE — FUNCTIONAL BEHAVIOR",
+          "totalTokens": 82
+        },
+        "Bidder reaches this page only by": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Selecting a tender from the listing",
+              "tokenEstimate": 20
+            }
+          ],
+          "condensed": "• Selecting a tender from the listing",
+          "totalTokens": 20
+        },
+        "System must revalidate": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Tender is still active • Deadline not crossed",
+              "tokenEstimate": 26
+            }
+          ],
+          "condensed": "• Tender is still active • Deadline not crossed",
+          "totalTokens": 26
+        },
+        "System must present": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Full tender document • All sections in original order • Clause numbering intact • Evaluation criteria summary (high-level) This is read-only.",
+              "tokenEstimate": 79
+            }
+          ],
+          "condensed": "• Full tender document • All sections in original order • Clause numbering intact • Evaluation criteria summary (high-level) This is read-only.",
+          "totalTokens": 79
+        },
+        "On this page": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Bidder must NOT be able to: o Edit content o Trigger AI analysis o Start proposal directly without intent This preserves fairness.",
+              "tokenEstimate": 72
+            }
+          ],
+          "condensed": "• Bidder must NOT be able to: o Edit content o Trigger AI analysis o Start proposal directly without intent This preserves fairness.",
+          "totalTokens": 72
+        },
+        "System must expose": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Tender deadline • Evaluation weightages",
+              "tokenEstimate": 23
+            }
+          ],
+          "condensed": "• Tender deadline • Evaluation weightages",
+          "totalTokens": 23
+        },
+        "System must NOT": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Give hints on how to score higher • Recommend strategies",
+              "tokenEstimate": 32
+            }
+          ],
+          "condensed": "• Give hints on how to score higher • Recommend strategies",
+          "totalTokens": 32
+        },
+        "From this page (2)": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Bidder may: o Go back to listing o Proceed to Tender Analysis",
+              "tokenEstimate": 36
+            }
+          ],
+          "condensed": "• Bidder may: o Go back to listing o Proceed to Tender Analysis",
+          "totalTokens": 36
+        },
+        "Bidder may NOT": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Submit proposal • Edit tender • Run proposal checks PAGE 3: TENDER ANALYSIS — FUNCTIONAL BEHAVIOR This is where AI assistance begins, but carefully.",
+              "tokenEstimate": 84
+            }
+          ],
+          "condensed": "• Submit proposal • Edit tender • Run proposal checks PAGE 3: TENDER ANALYSIS — FUNCTIONAL BEHAVIOR This is where AI assistance begins, but carefully.",
+          "totalTokens": 84
+        },
+        "Bidder can enter analysis page only if": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Tender is active • Bidder explicitly chooses to analyze This prevents accidental AI usage.",
+              "tokenEstimate": 52
+            }
+          ],
+          "condensed": "• Tender is active • Bidder explicitly chooses to analyze This prevents accidental AI usage.",
+          "totalTokens": 52
+        },
+        "System must": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Parse tender document • Identify: o Technical requirements o Eligibility criteria o Financial conditions o Legal clauses o Deadlines & penalties This processing is read-only and non-destructive.",
+              "tokenEstimate": 103
+            }
+          ],
+          "condensed": "• Parse tender document • Identify: o Technical requirements o Eligibility criteria o Financial conditions o Legal clauses o Deadlines & penalties This processing is read-only and non-destructive.",
+          "totalTokens": 103
+        },
+        "System must generate": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Condensed summary of tender • Highlight: o Key eligibility conditions o Critical deadlines o Major obligations",
+              "tokenEstimate": 59
+            }
+          ],
+          "condensed": "• Condensed summary of tender • Highlight: o Key eligibility conditions o Critical deadlines o Major obligations",
+          "totalTokens": 59
+        },
+        "This summary must": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Not replace original document • Not omit legal disclaimers",
+              "tokenEstimate": 32
+            }
+          ],
+          "condensed": "• Not replace original document • Not omit legal disclaimers",
+          "totalTokens": 32
+        },
+        "System must (2)": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Group clauses into logical categories • Assign importance level: o High / Medium / Low This is assistive, not evaluative.",
+              "tokenEstimate": 67
+            }
+          ],
+          "condensed": "• Group clauses into logical categories • Assign importance level: o High / Medium / Low This is assistive, not evaluative.",
+          "totalTokens": 67
+        },
+        "System must allow bidder to (2)": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Review compliance requirements • Mark internally: o Can comply o Needs clarification o Cannot comply",
+              "tokenEstimate": 55
+            }
+          ],
+          "condensed": "• Review compliance requirements • Mark internally: o Can comply o Needs clarification o Cannot comply",
+          "totalTokens": 55
+        },
+        "These markings": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Are private to bidder • Are not submitted anywhere • Do not affect tender data",
+              "tokenEstimate": 44
+            }
+          ],
+          "condensed": "• Are private to bidder • Are not submitted anywhere • Do not affect tender data",
+          "totalTokens": 44
+        },
+        "System must flag": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Unusual penalties • Tight timelines • Ambiguous wording • High-risk eligibility clauses",
+              "tokenEstimate": 45
+            }
+          ],
+          "condensed": "• Unusual penalties • Tight timelines • Ambiguous wording • High-risk eligibility clauses",
+          "totalTokens": 45
+        },
+        "System must (3)": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Explain why something is risky • Never auto-reject or block bidder",
+              "tokenEstimate": 36
+            }
+          ],
+          "condensed": "• Explain why something is risky • Never auto-reject or block bidder",
+          "totalTokens": 36
+        },
+        "System must help bidder decide": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Whether to proceed • What sections need extra attention",
+              "tokenEstimate": 31
+            }
+          ],
+          "condensed": "• Whether to proceed • What sections need extra attention",
+          "totalTokens": 31
+        },
+        "But system must NOT": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Predict chances of winning • Compare against other bidders • Provide bid pricing advice here",
+              "tokenEstimate": 49
+            }
+          ],
+          "condensed": "• Predict chances of winning • Compare against other bidders • Provide bid pricing advice here",
+          "totalTokens": 49
+        },
+        "Only after analysis": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Bidder may initiate proposal creation",
+              "tokenEstimate": 22
+            }
+          ],
+          "condensed": "• Bidder may initiate proposal creation",
+          "totalTokens": 22
+        },
+        "System must (4)": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Carry forward: o Clause mapping o Risk flags o Compliance checklist This ensures continuity.",
+              "tokenEstimate": 50
+            }
+          ],
+          "condensed": "• Carry forward: o Clause mapping o Risk flags o Compliance checklist This ensures continuity.",
+          "totalTokens": 50
+        },
+        "GLOBAL RULES ACROSS ALL THREE PAGES": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "• Tender content is immutable for bidders • AI never alters tender text • All bidders see identical tender data • Analysis does not submit anything automatically",
+              "tokenEstimate": 87
+            }
+          ],
+          "condensed": "• Tender content is immutable for bidders • AI never alters tender text • All bidders see identical tender data • Analysis does not submit anything automatically",
+          "totalTokens": 87
+        },
+        "ONE-LINE JUDGE DEFENSE (FOR THESE PAGES)": {
+          "chunks": [
+            {
+              "chunkIndex": 0,
+              "chunkText": "“The bidder flow separates discovery, reading, and analysis, ensuring fairness while using AI only to improve understanding—not decision-making.”",
+              "tokenEstimate": 78
+            }
+          ],
+          "condensed": "“The bidder flow separates discovery, reading, and analysis, ensuring fairness while using AI only to improve understanding—not decision-making.”",
+          "totalTokens": 78
+        }
+      },
+      "sectionsExtractedAt": "2026-01-07T09:23:29.140Z",
+      "sourceHash": "d53db272b17a811fe62d99837509f9ee04f55ade",
+      "updatedAt": "2026-01-07T09:23:29.140Z",
+      "published": true,
+      "publishedAt": "2026-01-07T09:23:29.136Z"
+    }
+  ]
+}

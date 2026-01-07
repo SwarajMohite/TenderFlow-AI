@@ -28,48 +28,68 @@ export default function UploadTender() {
   const isValid = title.trim() && description.trim() && requirements.trim() && deadline;
 
   const handleSaveDraft = async () => {
-    if (!user || !isValid) return;
+    if (!user || !isValid || isSaving) return;
 
     setIsSaving(true);
-    await new Promise((r) => setTimeout(r, 300));
+    try {
+      await createTender({
+        title,
+        description,
+        requirements,
+        deadline,
+        status: 'draft',
+        createdBy: user.id,
+      });
 
-    createTender({
-      title,
-      description,
-      requirements,
-      deadline,
-      status: 'draft',
-      createdBy: user.id,
-    });
-
-    setIsSaving(false);
-    toast({
-      title: 'Draft Saved',
-      description: 'Tender saved as draft successfully.',
-    });
-    navigate('/admin/tenders');
+      toast({
+        title: 'Draft Saved',
+        description: 'Tender saved as draft successfully.',
+      });
+      navigate('/admin/tenders');
+    } catch (error) {
+      console.error(error);
+      toast({
+        title: 'Failed to save draft',
+        description: error instanceof Error ? error.message : 'Please try again.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const handlePublish = async () => {
-    if (!user || !isValid) return;
+    if (!user || !isValid || isSaving) return;
 
-    const tender = createTender({
-      title,
-      description,
-      requirements,
-      deadline,
-      status: 'draft',
-      createdBy: user.id,
-    });
+    setIsSaving(true);
+    try {
+      const tender = await createTender({
+        title,
+        description,
+        requirements,
+        deadline,
+        status: 'draft',
+        createdBy: user.id,
+      });
 
-    publishTender(tender.id);
-    setShowPublishDialog(false);
+      await publishTender(tender.id);
+      setShowPublishDialog(false);
 
-    toast({
-      title: 'Tender Published!',
-      description: 'The tender is now live and accepting bids.',
-    });
-    navigate('/admin/tenders');
+      toast({
+        title: 'Tender Published!',
+        description: 'The tender is now live and accepting bids.',
+      });
+      navigate('/admin/tenders');
+    } catch (error) {
+      console.error(error);
+      toast({
+        title: 'Failed to publish tender',
+        description: error instanceof Error ? error.message : 'Please try again.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
@@ -155,7 +175,7 @@ export default function UploadTender() {
                 </Button>
                 <Button 
                   onClick={() => setShowPublishDialog(true)}
-                  disabled={!isValid}
+                  disabled={!isValid || isSaving}
                 >
                   <Send className="w-4 h-4 mr-2" />
                   Publish Tender
